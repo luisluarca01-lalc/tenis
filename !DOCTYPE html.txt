@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tennis Court Booking</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f7f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1b5e20;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    main {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1b5e20;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    input, select, button {
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #2e7d32;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    .confirmation {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: 5px;
+      color: #2e7d32;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Neighborhood Tennis Court Booking</h1>
+  </header>
+
+  <main>
+    <h2>Book a Court</h2>
+    <form id="bookingForm">
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div>
+        <label for="court">Select Court</label>
+        <select id="court" name="court" required>
+          <option value="">Choose a court</option>
+          <option value="Court 1">Court 1</option>
+          <option value="Court 2">Court 2</option>
+          <option value="Court 3">Court 3</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required />
+      </div>
+
+      <div>
+        <label for="time">Time</label>
+        <input type="time" id="time" name="time" required />
+      </div>
+
+      <button type="submit">Book Court</button>
+    </form>
+
+    <div class="confirmation" id="confirmationMsg">
+      ✅ Thank you! Your booking has been received.
+    </div>
+  </main>
+
+  <script>
+const form = document.getElementById('bookingForm');
+const confirmation = document.getElementById('confirmationMsg');
+
+// 🔗 Paste your Web App URL here:
+const scriptURL = 'YOUR_WEB_APP_URL_HERE';
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  const formData = {
+    name: document.getElementById('name').value,
+    court: document.getElementById('court').value,
+    date: document.getElementById('date').value,
+    time: document.getElementById('time').value
+  };
+
+  fetch(scriptURL, {
+    method: 'POST',
+    body: JSON.stringify(formData)
+  })
+  .then(res => {
+    confirmation.style.display = 'block';
+    form.reset();
+  })
+  .catch(err => alert('Error submitting form: ' + err.message));
+});
+</script>
+</body>
+</html>
